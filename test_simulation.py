@@ -23,13 +23,18 @@ class WorkshopTest(unittest.TestCase):
         client = HTTPConnection("127.0.0.1", self.port, timeout=5)
         try:
             headers = {"Content-Type": "application/json", "Origin": f"http://127.0.0.1:{self.port}"}
-            client.request("POST" if payload else "GET", "/api/" + route,
-                           json.dumps(payload) if payload else None, headers)
+            client.request("POST" if payload is not None else "GET", "/api/" + route,
+                           json.dumps(payload) if payload is not None else None, headers)
             response = client.getresponse()
             self.assertEqual(response.status, expected)
             return json.loads(response.read())
         finally:
             client.close()
+
+    def test_workshop_blocks_diagnostic(self):
+        with patch.object(app, "diagnose") as check:
+            self.request("diagnostic", {}, 403)
+            check.assert_not_called()
 
     def test_exclusive_port(self):
         with self.assertRaises(OSError):

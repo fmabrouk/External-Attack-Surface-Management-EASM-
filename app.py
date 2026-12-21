@@ -11,6 +11,7 @@ from contextlib import closing
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
+from diagnostic import diagnose
 
 ROOT = Path(__file__).resolve().parent
 DB = ROOT / "vigie.db"
@@ -149,6 +150,13 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 < size <= 8000000:
                 raise ValueError
             body = json.loads(self.rfile.read(size).decode())
+            if self.path == "/api/diagnostic":
+                if getattr(self.server, "database", None) is not None or self.client_address[0] != "127.0.0.1":
+                    return self.send({"error": "Diagnostic réservé à l’application locale."}, status=403)
+                if body != {}:
+                    return self.send({"error": "Ce diagnostic ne prend aucun paramètre."}, status=400)
+                data, status = diagnose()
+                return self.send(data, status=status)
             with closing(self.database()) as db:
                 if self.path == "/api/import":
                     return self.send({"count": ingest(db, body["source"], body["data"])})

@@ -1,25 +1,34 @@
 # Vigie · Manuel d’utilisation
 
-Vigie rassemble des rapports de sécurité déjà produits. Un **actif** est un hôte identifié par son nom ou son adresse IP. Un **constat** est une observation associée à cet actif, par exemple un service ouvert ou un certificat expiré. Vigie ne lance aucun scan.
+Vigie rassemble des rapports de sécurité déjà produits. Un **actif** est un hôte identifié par son nom ou son adresse IP. Un **constat** est une observation associée à cet actif, par exemple un service ouvert ou un certificat expiré. Le diagnostic Windows se limite au poste local.
 
 ## 1. Ouvrir Vigie
 
 Ouvre [http://127.0.0.1:8080/](http://127.0.0.1:8080/). Si la page s’affiche, passe directement à la section 2.
 
-Si le serveur est arrêté, ouvre PowerShell sur le poste où Vigie est installé et exécute ces deux commandes avec Python 3.11 ou plus récent.
+Si le serveur est arrêté, ouvre PowerShell à la racine du dépôt et exécute cette commande avec Python 3.11 ou plus récent.
 
 ```powershell
-Set-Location 'D:\Projets\EASM_\Dev'
 python app.py
 ```
 
 Garde la fenêtre ouverte et recharge la page. Pour arrêter le serveur lancé dans cette fenêtre, appuie sur **Ctrl+C**. Fermer l’onglet du navigateur laisse le serveur en marche.
 
+## Scanner mon PC sous Windows
+
+Dans [l’application principale](http://127.0.0.1:8080/), clique sur **Scanner mon PC** à côté d’**Importer un rapport**. Le diagnostic concerne le PC qui exécute le serveur Python, y compris si le tableau affiche des données de démonstration. Il est absent de l’atelier sur le port 8081.
+
+Vigie vérifie la protection en temps réel de Defender, les profils public, privé et domaine du pare-feu, la protection BitLocker du disque système, le démarrage sécurisé et les redémarrages demandés par Windows Update. **Indisponible** signifie que Windows n’a pas fourni l’état. Le résultat ne permet pas de déduire si la protection est activée ou désactivée.
+
+Clique sur **Fermer** puis **Voir le diagnostic** pour retrouver le résultat dans cet onglet. **Relancer le diagnostic** actualise les valeurs. Recharger la page efface le résultat. Aucun paramètre Windows n’est modifié et le résultat n’est enregistré ni dans SQLite ni dans Elastic.
+
+Cette vérification ne recherche pas de logiciels malveillants, de mises à jour manquantes ni de ports réseau ouverts.
+
 ## 2. Essayer sans modifier les rapports
 
 Dans le menu en haut à droite, sélectionne **Démonstration**. Les données y sont fictives. Recharge la page pour annuler tes modifications de démonstration.
 
-1. Dans **Vue d’ensemble**, clique sur **Critique** dans la légende de l’anneau.
+1. Dans **Vue d’ensemble**, clique sur **Critique** dans la liste des constats ouverts.
 2. Vérifie que la page **Constats** affiche les filtres **Critique** et **Ouverts**.
 3. Clique sur une ligne pour voir l’hôte, la source et les dates. Choisis **Fermer** pour quitter la fiche sans changement ou **Clore le constat** pour changer son statut.
 4. Si tu as clos le constat, il disparaît de la liste des ouverts. Sélectionne **Clos**, retrouve la ligne et clique sur **Rouvrir**.
@@ -54,18 +63,18 @@ Un constat déjà clos reste clos, même s’il réapparaît. Un constat absent 
 
 | Élément | Comment le lire |
 |---|---|
-| **Nouveaux constats** | Chaque barre compte les constats enregistrés pour la première fois ce jour-là. Choisis 7 ou 30 jours et survole une barre pour lire sa valeur. |
-| **Gravité des constats ouverts** | L’anneau compte tous les constats encore ouverts de l’espace sélectionné, quelle que soit leur date. Clique sur une gravité pour afficher la liste correspondante. |
+| **Nouveaux constats** | Chaque point indique les constats enregistrés pour la première fois ce jour-là. Choisis 7 ou 30 jours et survole la courbe pour lire sa valeur. |
+| **Constats ouverts** | La répartition compte tous les constats encore ouverts de l’espace sélectionné, quelle que soit leur date. Clique sur une gravité pour afficher la liste correspondante. |
 | **Derniers constats** | Le tableau affiche les observations les plus récentes. Ses filtres ne modifient pas les graphiques. |
 
 Les dates correspondent aux **imports dans Vigie**. Un ancien rapport importé aujourd’hui peut donc faire apparaître de nouveaux constats aujourd’hui. La catégorie **Information** inclut les services ouverts, les sous-domaines et les variantes de domaine. Une variante seule ne prouve aucune activité malveillante.
 
-Dans **Actifs**, saisis tout ou partie d’un hôte, puis clique sur sa ligne pour voir ses constats. Dans **Constats**, la recherche porte sur le titre et l’hôte. Combine les filtres de source, de gravité et de statut. Clique de nouveau sur l’onglet courant pour effacer les filtres et revenir à la première page.
+Dans **Actifs**, saisis tout ou partie d’un hôte, puis clique sur sa ligne pour voir ses constats. Dans **Constats**, la recherche porte sur le titre et l’hôte. Clique sur **Filtres** et combine les critères de source, de gravité et de statut. Clique de nouveau sur l’onglet courant pour effacer les filtres et revenir à la première page.
 
 ## 5. Exporter ou sauvegarder
 
-- **Exporter une sélection** — Ouvre **Actifs** pour obtenir une synthèse par hôte ou **Constats** pour obtenir les observations individuelles. Applique tes filtres, puis clique sur la flèche de téléchargement à droite. Le fichier JSON contient toutes les pages du résultat filtré. Retrouve-le dans les téléchargements de ton navigateur.
-- **Sauvegarder la base complète** — Arrête le serveur et toute synchronisation, puis copie `D:\Projets\EASM_\Dev\vigie.db` dans un emplacement protégé. L’export JSON du tableau ne permet pas de restaurer la base.
+- **Exporter une sélection** — Ouvre **Actifs** pour obtenir une synthèse par hôte ou **Constats** pour obtenir les observations individuelles. Applique tes filtres, puis clique sur **Exporter**. Le fichier JSON contient toutes les pages du résultat filtré. Retrouve-le dans les téléchargements de ton navigateur.
+- **Sauvegarder la base complète** — Arrête le serveur et toute synchronisation, puis copie `vigie.db` dans un emplacement protégé. L’export JSON du tableau ne permet pas de restaurer la base.
 
 Vigie fonctionne sans authentification et conserve la base en clair. Réserve son utilisation à un poste local de confiance et protège aussi les fichiers exportés.
 

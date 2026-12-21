@@ -1,6 +1,17 @@
 vigie.db*
 __pycache__/
 .env
+.env.*
+!.env.example
+*.key
+*.pfx
+*.p12
+*.db
+*.sqlite*
+reports/
+rapports/
+exports/
+vigie-local-*.json
 *.pem
 .venv/
 assets/page_d'acceuil.png

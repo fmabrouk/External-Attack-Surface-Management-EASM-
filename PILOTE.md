@@ -4,10 +4,9 @@
 
 ## 1. Atelier local sur Windows
 
-Ouvrir [Atelier Rivage](http://127.0.0.1:8081/). Si le serveur est arrêté, lancer dans PowerShell les commandes suivantes.
+Ouvrir [Atelier Rivage](http://127.0.0.1:8081/). Si le serveur est arrêté, lancer cette commande dans PowerShell à la racine du dépôt.
 
 ```powershell
-Set-Location 'D:\Projets\EASM_\Dev'
 python simulation.py
 ```
 

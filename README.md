@@ -2,7 +2,7 @@
 
 Vigie regroupe les rapports Nmap, Nuclei, Subfinder et DNSTwist dans un inventaire local. Filtre les constats par gravité, suis leur résolution et exporte les résultats en JSON.
 
-![Tableau de bord Vigie avec les données fictives de l’Atelier Rivage après clôture du constat critique](assets/vigie-atelier.jpg)
+![Vue d’ensemble de Vigie sur trente jours avec des données fictives](assets/vigie-apercu.jpg)
 
 ## Essayer Vigie
 
@@ -15,6 +15,8 @@ Avec Python 3.11 ou plus récent, lance `python simulation.py` depuis la racine 
 Pour tes propres rapports, exécute `python app.py` puis ouvre [Vigie](http://127.0.0.1:8080/). Arrête le serveur lancé en console avec Ctrl+C.
 
 ## Utilisation
+
+Sous Windows, **Scanner mon PC** vérifie sept indicateurs de protection du poste en lecture seule. Le [diagnostic local](MANUEL.md#scanner-mon-pc-sous-windows) est disponible dans l’application principale et reste séparé des rapports importés.
 
 Le tableau affiche des données fictives au premier lancement. Les modifications de démonstration disparaissent au rechargement. « Importer un rapport » alimente uniquement « Mes rapports ».
 
@@ -29,7 +31,7 @@ Limites de 3 Mo par fichier et 10 000 constats distincts par import. Aucun outil
 
 Les dates correspondent aux imports. Chaque combinaison source, hôte et titre produit une ligne. Plusieurs chemins ou ports associés à un même titre Nuclei sur un hôte peuvent donc être regroupés. Un nouvel import actualise la dernière observation et la gravité. La clôture reste manuelle. Cliquer sur une ligne pour clore ou rouvrir le constat. L’export JSON inclut toutes les pages du tableau filtré. Les graphiques portent sur l’espace entier.
 
-La base SQLite vigie.db est stockée en clair dans Dev. Réserver cette application sans authentification à un poste local de confiance. Ne pas publier le serveur sur le réseau.
+La base SQLite vigie.db est stockée en clair à la racine du projet. Réserver cette application sans authentification à un poste local de confiance. Ne pas publier le serveur sur le réseau. Conserver les rapports réels et les exports sensibles hors du dépôt. Vérifier les fichiers sélectionnés avant chaque commit.
 
 ## Elasticsearch et Kibana en option
 
