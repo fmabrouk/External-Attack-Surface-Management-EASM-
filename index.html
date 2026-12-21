@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vigie · Surface externe</title><link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicon.svg">
+<meta name="theme-color" content="#2056df">
+<header><div class="wrap flex">
+<button id="brand" aria-label="Vigie, accueil"><img src="/assets/vigie.svg" width="100" height="30" alt="Vigie"></button>
+<nav><button class="active">Vue d’ensemble</button><button>Actifs</button><button>Constats</button></nav>
+<select id="mode" aria-label="Espace"><option value="demo">Démonstration</option><option value="local">Mes rapports</option></select>
+</div></header>
+<main class="wrap">
+<aside id="workshop" hidden>
+<div><b>Atelier Rivage</b> <span>Simulation locale · Données temporaires</span></div>
+<button id="exercise">Voir le scénario</button>
+</aside>
+<div class="flex heading"><h1>Surface externe</h1>
+<button id="upload" class="primary"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>Importer un rapport</button></div>
+<div role="status" id="notice"></div>
+<section id="overview">
+<article><div class="flex"><h2>Nouveaux constats</h2><select id="days" aria-label="Période"><option value="30">30 derniers jours</option><option value="7">7 derniers jours</option></select></div>
+<div id="total"></div><div id="chart"></div></article>
+<article><h2>Gravité des constats ouverts</h2><div id="severity"></div></article>
+</section>
+<div class="flex tools"><h2 id="caption"></h2>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" placeholder="Rechercher…" aria-label="Rechercher"></label>
+<select id="source" aria-label="Source"><option value="">Toutes les sources</option><option>Nmap</option><option>Nuclei</option><option>Subfinder</option><option>DNSTwist</option></select>
+<select id="level" aria-label="Gravité"></select>
+<select id="state" aria-label="Statut"><option value="">Tous les statuts</option><option value="0">Ouverts</option><option value="1">Clos</option></select>
+<button id="export" title="Exporter en JSON" aria-label="Exporter en JSON"><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></button></div>
+<div class="scroll"><table><thead></thead><tbody></tbody></table></div>
+<footer class="flex"><span></span><button id="prev">Précédent</button><button id="next">Suivant</button></footer>
+</main>
+<dialog id="guide"><h2>Revoir un constat après clôture</h2>
+<ol>
+<li>Dans la légende, clique sur <b>Critique</b>. Ouvre la fiche du certificat révoqué et clos le constat.</li>
+<li>Importe le fichier fictif <b>controle-rivage.jsonl</b> du dossier Dev en sélectionnant <b>Nuclei</b>.</li>
+<li>Dans <b>Constats</b>, cherche <b>portail.rivage.example</b>. Le certificat figure encore dans le rapport mais reste clos. Rouvre sa fiche et clique sur <b>Rouvrir</b>.</li>
+<li>Exporte les constats ouverts. Sans autre modification, tu dois en retrouver 25 sur 26.</li>
+</ol>
+<button class="primary cancel">Fermer le guide</button></dialog>
+<dialog id="importer"><form><h2>Importer dans Mes rapports</h2>
+<p>Les données de démonstration restent séparées.</p>
+<label>Source<select id="format"><option>Nmap</option><option>Nuclei</option><option>Subfinder</option><option>DNSTwist</option></select></label>
+<label><span id="hint"></span><input id="file" type="file" required></label>
+<p id="error" role="alert"></p><div class="flex"><button type="button" class="cancel">Annuler</button><button class="primary">Importer</button></div></form></dialog>
+<dialog id="detail"><div></div><div class="flex"><button class="cancel">Fermer</button><button id="toggle" class="primary"></button></div></dialog>
+<script src="/app.js"></script></html>

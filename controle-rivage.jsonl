@@ -1,0 +1,2 @@
+{"host":"portail.rivage.example","info":{"name":"Certificat révoqué","severity":"critical"}}
+{"host":"boutique.rivage.example","info":{"name":"Certificat proche de l’expiration","severity":"medium"}}

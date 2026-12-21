@@ -1,0 +1,3 @@
+portail.formation.example
+docs.formation.example
+portail.formation.example

@@ -1,0 +1,6 @@
+vigie.db*
+__pycache__/
+.env
+*.pem
+.venv/
+assets/page_d'acceuil.png
